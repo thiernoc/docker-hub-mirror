@@ -1,4 +1,4 @@
-name: Mirror Common Docker Images
+name: Batch Mirror Docker Hub Images
 on:
   workflow_dispatch:
   schedule:
