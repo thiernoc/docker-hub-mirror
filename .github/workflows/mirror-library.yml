@@ -1,0 +1,35 @@
+name: Mirror Common Docker Images
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 0'  # Weekly on Sundays
+
+jobs:
+  mirror-images:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        image:
+          - { name: 'cypress/included', tag: '13.6.1' }
+          - { name: 'node', tag: '20-alpine' }
+          - { name: 'nginx', tag: 'latest' }
+          # Add more images as needed
+    steps:
+      - name: Pull image
+        run: docker pull ${{ matrix.image.name }}:${{ matrix.image.tag }}
+      
+      - name: Login to GHCR
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Push to GHCR
+        run: |
+          REPO_NAME=$(echo "${{ matrix.image.name }}" | tr '/' '_')
+          docker tag ${{ matrix.image.name }}:${{ matrix.image.tag }} ghcr.io/${{ github.repository_owner }}/$REPO_NAME:${{ matrix.image.tag }}
+          docker push ghcr.io/${{ github.repository_owner }}/$REPO_NAME:${{ matrix.image.tag }}
