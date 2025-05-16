@@ -2,17 +2,6 @@
 
 This repository mirrors Docker Hub images to GitHub Container Registry for use in restricted environments where Zscaler blocks Docker Hub access.
 
-## Available Mirrored Images
-
-| Original Image                                                                        | Mirrored Image                                                                                         | Last Updated |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------ |
-| cypress/included:latest                                                               | ghcr.io/thiernoc/cypress_included:latest                                                               | 2025-05-16   |
-| cypress/browsers:latest                                                               | ghcr.io/thiernoc/cypress_browsers:latest                                                               | 2025-05-16   |
-| cypress/included:13.6.1                                                               | ghcr.io/thiernoc/cypress_included:13.6.1                                                               | 2025-05-16   |
-| cypress/browsers:node-18.16.1-chrome-114.0.5735.133-1-ff-114.0.2-edge-114.0.1823.51-1 | ghcr.io/thiernoc/cypress_browsers:node-18.16.1-chrome-114.0.5735.133-1-ff-114.0.2-edge-114.0.1823.51-1 | 2025-05-16   |
-| ubuntu:latest                                                                         | ghcr.io/thiernoc/ubuntu:latest                                                                         | 2025-05-16   |
-| ubuntu:22.04                                                                          | ghcr.io/thiernoc/ubuntu:22.04                                                                          | 2025-05-16   |
-
 ## How to Use
 
 1. Authenticate with GitHub Container Registry
